@@ -15,14 +15,14 @@ const LINKEDIN = "https://www.linkedin.com/in/sophikopkhikidze/";
 export default function Home() {
   return (
     <>
-      {/* Egyptian-blue duotone for the childhood photo */}
+      {/* hover duotone for the childhood photo: navy shadows, soft red mids */}
       <svg width="0" height="0" style={{ position: "absolute" }} aria-hidden="true">
         <filter id="duo" colorInterpolationFilters="sRGB">
           <feColorMatrix type="matrix" values=".33 .33 .33 0 0  .33 .33 .33 0 0  .33 .33 .33 0 0  0 0 0 1 0" />
           <feComponentTransfer>
-            <feFuncR type="table" tableValues="0.01 0.39 0.93" />
-            <feFuncG type="table" tableValues="0.13 0.61 0.95" />
-            <feFuncB type="table" tableValues="0.24 0.77 0.97" />
+            <feFuncR type="table" tableValues="0.03 0.72 0.93 0.97" />
+            <feFuncG type="table" tableValues="0.15 0.30 0.70 0.95" />
+            <feFuncB type="table" tableValues="0.27 0.33 0.68 0.93" />
           </feComponentTransfer>
         </filter>
       </svg>

@@ -67,8 +67,8 @@
   @keyframes spin{to{transform:rotate(1turn)}}
   .arch{position:absolute;inset:8% 4% 0 8%;border-radius:999px 999px 30px 30px;overflow:hidden;background:var(--orange);animation:pop 1s .5s cubic-bezier(.2,1.5,.4,1) both}
   @keyframes pop{0%{transform:scale(.6) rotate(-6deg);opacity:0}100%{transform:none;opacity:1}}
-  .arch img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:46% 30%;filter:url(#duo);transition:filter .4s}
-  .photo-wrap:hover .arch img{position:absolute;inset:0;filter:none}
+  .arch img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:46% 30%;transition:filter .4s}
+  .photo-wrap:hover .arch img{position:absolute;inset:0;filter:url(#duo)} /* hover surprise: navy + soft red duotone */
   .bubble{position:absolute;left:-14%;top:30%;background:var(--white);padding:16px 16px;border-radius:24px 24px 24px 6px;font-family:var(--hand);font-size:24px;line-height:1.1;color:var(--ink);box-shadow:0 14px 30px -14px rgb(from var(--ink) r g b / .45);transform:rotate(-5deg);max-width:220px;animation:pop .7s 1.3s cubic-bezier(.2,1.5,.4,1) both}
   .bubble code{font-family:var(--font-mono),monospace;font-size:16px;color:var(--orange-deep)}
   .caption{position:absolute;right:-2%;bottom:-6%;font-family:var(--hand);font-size:24px;color:var(--fg);transform:rotate(4deg);text-align:right;line-height:1.1}
@@ -247,4 +247,5 @@
   [data-theme="egyptian"] .num:nth-child(1){background:var(--fg)}
   [data-theme="egyptian"] .num:nth-child(4){background:var(--orange-deep);color:var(--white)}
   [data-theme="egyptian"] .num:nth-child(4) b{color:var(--white)}
+
 
