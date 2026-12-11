@@ -12,6 +12,7 @@ const hand = Caveat({ subsets: ["latin"], weight: ["600", "700"], variable: "--f
 const mono = JetBrains_Mono({ subsets: ["latin"], weight: ["400", "600"], variable: "--font-mono" });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://sophiko-pkhikidze.vercel.app"),
   title: "Sophiko Pkhikidze — Senior Front-End Developer",
   description:
     "Senior front-end developer from Tbilisi. 7+ years in React, Next.js and TypeScript. Open to remote work with EU teams.",
