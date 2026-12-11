@@ -30,13 +30,18 @@ export default function PerfBadge() {
     function measure() {
       po.disconnect();
       const nav = performance.getEntriesByType("navigation")[0] as PerformanceNavigationTiming | undefined;
-      const ms = Math.round(lcp || nav?.domContentLoadedEventEnd || 0);
+      const fcp = performance.getEntriesByName("first-contentful-paint")[0]?.startTime ?? 0;
+      // LCP can't be earlier than the first paint; if the browser gave no LCP
+      // (e.g. the tab was in the background), fall back to the full load time
+      // rather than an optimistic number.
+      const ms = Math.round(Math.max(lcp, fcp) || nav?.loadEventEnd || 0);
       const resources = performance.getEntriesByType("resource") as PerformanceResourceTiming[];
       const bytes = resources.reduce((sum, r) => sum + (r.transferSize || 0), nav?.transferSize || 0);
       setStats({ ms, kb: Math.round(bytes / 1024) });
     }
-    if (document.readyState === "complete") setTimeout(measure, 50);
-    else window.addEventListener("load", () => setTimeout(measure, 50), { once: true });
+    // Give late LCP entries (web fonts, the photo) time to arrive before reading.
+    if (document.readyState === "complete") setTimeout(measure, 500);
+    else window.addEventListener("load", () => setTimeout(measure, 500), { once: true });
     return () => po.disconnect();
   }, []);
 
