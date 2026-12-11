@@ -26,7 +26,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${display.variable} ${body.variable} ${hand.variable} ${mono.variable}`}>
+    <html lang="en" data-theme="egyptian" className={`${display.variable} ${body.variable} ${hand.variable} ${mono.variable}`}>
       <body className="mode-recruiter">{children}</body>
     </html>
   );

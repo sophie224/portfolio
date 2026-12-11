@@ -15,14 +15,14 @@ const LINKEDIN = "https://www.linkedin.com/in/sophikopkhikidze/";
 export default function Home() {
   return (
     <>
-      {/* warm duotone for the childhood photo */}
+      {/* Egyptian-blue duotone for the childhood photo */}
       <svg width="0" height="0" style={{ position: "absolute" }} aria-hidden="true">
         <filter id="duo" colorInterpolationFilters="sRGB">
           <feColorMatrix type="matrix" values=".33 .33 .33 0 0  .33 .33 .33 0 0  .33 .33 .33 0 0  0 0 0 1 0" />
           <feComponentTransfer>
-            <feFuncR type="table" tableValues="0.23 1 1" />
-            <feFuncG type="table" tableValues="0.09 0.36 0.95" />
-            <feFuncB type="table" tableValues="0.05 0.22 0.9" />
+            <feFuncR type="table" tableValues="0.01 0.39 0.93" />
+            <feFuncG type="table" tableValues="0.13 0.61 0.95" />
+            <feFuncB type="table" tableValues="0.24 0.77 0.97" />
           </feComponentTransfer>
         </filter>
       </svg>
@@ -245,16 +245,16 @@ export default function Home() {
                 <span className="hand">something fun!</span>
               </p>
               <svg className="sun" viewBox="0 0 150 150" aria-hidden="true">
-                <g className="rays" stroke="#FF5A1F" strokeWidth="6" strokeLinecap="round">
+                <g className="rays" strokeWidth="6" strokeLinecap="round">
                   <line x1="75" y1="4" x2="75" y2="22" /><line x1="75" y1="128" x2="75" y2="146" />
                   <line x1="4" y1="75" x2="22" y2="75" /><line x1="128" y1="75" x2="146" y2="75" />
                   <line x1="25" y1="25" x2="37" y2="37" /><line x1="113" y1="113" x2="125" y2="125" />
                   <line x1="125" y1="25" x2="113" y2="37" /><line x1="37" y1="113" x2="25" y2="125" />
                 </g>
-                <circle cx="75" cy="75" r="40" fill="#FF5A1F" />
-                <circle cx="62" cy="70" r="4" fill="#3A160B" />
-                <circle cx="88" cy="70" r="4" fill="#3A160B" />
-                <path d="M60 86q15 14 30 0" stroke="#3A160B" strokeWidth="4" fill="none" strokeLinecap="round" />
+                <circle className="face" cx="75" cy="75" r="40" />
+                <circle className="feat" cx="62" cy="70" r="4" />
+                <circle className="feat" cx="88" cy="70" r="4" />
+                <path className="feat" d="M60 86q15 14 30 0" strokeWidth="4" fill="none" strokeLinecap="round" style={{ fill: "none" }} />
               </svg>
               <div className="contact-card">
                 <h3>Got a role in mind?</h3>
@@ -277,7 +277,7 @@ export default function Home() {
       </main>
 
       <footer>
-        <div className="wrap">Made in Tbilisi with too much orange and exactly enough coffee.</div>
+        <div className="wrap">Made in Tbilisi with too much blue and exactly enough coffee.</div>
       </footer>
       <PerfBadge />
     </>
