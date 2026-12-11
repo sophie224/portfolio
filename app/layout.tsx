@@ -4,12 +4,13 @@ import "./globals.css";
 
 const display = Bricolage_Grotesque({
   subsets: ["latin"],
-  axes: ["opsz", "wdth"],
+  axes: ["wdth"], // only width is used (condensed headings); dropping opsz shrinks the file
   variable: "--font-display",
 });
 const body = Figtree({ subsets: ["latin"], variable: "--font-body" });
-const hand = Caveat({ subsets: ["latin"], weight: ["600", "700"], variable: "--font-hand" });
-const mono = JetBrains_Mono({ subsets: ["latin"], weight: ["400", "600"], variable: "--font-mono" });
+// Decorative/secondary fonts: not preloaded so they never compete with the headline and body text.
+const hand = Caveat({ subsets: ["latin"], weight: "700", variable: "--font-hand", preload: false });
+const mono = JetBrains_Mono({ subsets: ["latin"], weight: ["400", "600"], variable: "--font-mono", preload: false });
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://sophiko-pkhikidze.vercel.app"),

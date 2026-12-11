@@ -17,22 +17,34 @@ export default function PerfBadge() {
   }, []);
 
   useEffect(() => {
+    // "Visible in" = Largest Contentful Paint: when the main content appeared,
+    // which is what a visitor actually waits for. Size = bytes really sent
+    // over the network for this visit (cached files count as 0).
+    let lcp = 0;
+    const po = new PerformanceObserver((list) => {
+      const entries = list.getEntries();
+      lcp = entries[entries.length - 1].startTime;
+    });
+    po.observe({ type: "largest-contentful-paint", buffered: true });
+
     function measure() {
+      po.disconnect();
       const nav = performance.getEntriesByType("navigation")[0] as PerformanceNavigationTiming | undefined;
-      const ms = nav ? Math.round(nav.loadEventEnd || nav.domContentLoadedEventEnd) : 0;
+      const ms = Math.round(lcp || nav?.domContentLoadedEventEnd || 0);
       const resources = performance.getEntriesByType("resource") as PerformanceResourceTiming[];
       const bytes = resources.reduce((sum, r) => sum + (r.transferSize || 0), nav?.transferSize || 0);
       setStats({ ms, kb: Math.round(bytes / 1024) });
     }
     if (document.readyState === "complete") setTimeout(measure, 50);
     else window.addEventListener("load", () => setTimeout(measure, 50), { once: true });
+    return () => po.disconnect();
   }, []);
 
   return (
     <div className={hidden ? "perf is-hidden" : "perf"} aria-live="polite" aria-hidden={hidden}>
       {stats ? (
         <>
-          ⚡ loaded in <b>{stats.ms} ms</b>
+          ⚡ visible in <b>{stats.ms} ms</b>
           {stats.kb > 0 && (
             <>
               {" · "}

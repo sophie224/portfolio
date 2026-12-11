@@ -76,6 +76,7 @@ export default function Home() {
                 alt="Sophiko as a child, at a laptop, mouth open in surprise"
                 fill
                 priority
+                quality={55}
                 placeholder="blur"
                 sizes="(max-width: 900px) 90vw, 460px"
               />
