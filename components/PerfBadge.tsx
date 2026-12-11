@@ -4,6 +4,17 @@ import { useEffect, useState } from "react";
 
 export default function PerfBadge() {
   const [stats, setStats] = useState<{ ms: number; kb: number } | null>(null);
+  const [hidden, setHidden] = useState(false);
+
+  // Step out of the way once the contact section scrolls into view,
+  // so the badge never covers its buttons.
+  useEffect(() => {
+    const contact = document.getElementById("contact");
+    if (!contact) return;
+    const io = new IntersectionObserver(([entry]) => setHidden(entry.isIntersecting), { threshold: 0.15 });
+    io.observe(contact);
+    return () => io.disconnect();
+  }, []);
 
   useEffect(() => {
     function measure() {
@@ -18,7 +29,7 @@ export default function PerfBadge() {
   }, []);
 
   return (
-    <div className="perf" aria-live="polite">
+    <div className={hidden ? "perf is-hidden" : "perf"} aria-live="polite" aria-hidden={hidden}>
       {stats ? (
         <>
           ⚡ loaded in <b>{stats.ms} ms</b>

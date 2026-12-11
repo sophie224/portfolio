@@ -2,12 +2,15 @@ import Image from "next/image";
 import ModeToggle from "@/components/ModeToggle";
 import MigrationSlider from "@/components/MigrationSlider";
 import PerfBadge from "@/components/PerfBadge";
+import GeoLinkCard from "@/components/GeoLinkCard";
+import SiteIllustration from "@/components/SiteIllustration";
 import kidPhoto from "@/public/little-sophiko.jpg";
 import skillgapShot from "@/public/skillgap.jpg";
 import jobTrackerShot from "@/public/job-tracker.jpg";
 
 const EMAIL = "sophie.pkhikidze@gmail.com";
 const GITHUB = "https://github.com/sophie224";
+const LINKEDIN = "https://www.linkedin.com/in/sophikopkhikidze/";
 
 export default function Home() {
   return (
@@ -53,14 +56,15 @@ export default function Home() {
               <span>Front-end that makes people smile</span> <span className="hand">from Tbilisi</span>
             </h1>
             <p className="lede">
-              Senior front-end developer, 7+ years in React, Next.js and TypeScript. I rebuilt a live betting
-              platform without switching it off, and I still get excited when a button feels nice to press.
+              Senior front-end developer, 7+ years in React, Next.js and TypeScript. I helped rewrite a betting
+              platform from Angular to React and Next.js, and I still get excited when a button feels nice to press.
             </p>
             <div className="cta">
               <a className="btn primary" href="#work">
                 <span>See my work</span> <span aria-hidden="true">↘</span>
               </a>
-              <a className="btn ghost" href="#contact">Get in touch</a>
+              <a className="btn ghost rec-only" href="#contact">Get in touch</a>
+              <a className="btn ghost eng-only" href={GITHUB} target="_blank" rel="noopener">Read my code on GitHub</a>
             </div>
           </div>
 
@@ -107,7 +111,7 @@ export default function Home() {
               <h2>Hi, I&apos;m Sophiko</h2>
               <h3>Senior front-end developer, part engineer, part entertainer</h3>
               <p>
-                I spent four years at Adjarabet building the parts of a betting platform where a bug costs real
+                I spent five years at Adjarabet building the parts of a betting platform where a bug costs real
                 money: deposits, withdrawals, registration. On the side I made campaign sites for Radio Free
                 Europe. Now I build my own tools, mostly for people looking for their next job.
               </p>
@@ -117,7 +121,7 @@ export default function Home() {
                 <h4>SOPHIKO PKHIKIDZE</h4>
                 <div className="c">receipt for one developer</div>
                 <div className="row"><span>Years shipping UI</span><b>7+</b></div>
-                <div className="row"><span>Live framework rewrites</span><b>1</b></div>
+                <div className="row"><span>Framework rewrites</span><b>1</b></div>
                 <div className="row"><span>React · Next.js · TS</span><b>✓✓✓</b></div>
                 <div className="row"><span>Markets</span><b>🇬🇪 🇦🇲</b></div>
                 <div className="row"><span>Remote track record</span><b>5+ yrs</b></div>
@@ -126,7 +130,7 @@ export default function Home() {
                 <div className="stamp">REMOTE · EU OK</div>
               </div>
               <ul className="skills eng-only">
-                <li><span className="ic">🔁</span><div><b>Framework migrations</b><span>Phased Angular → React/Next.js with no downtime</span></div></li>
+                <li><span className="ic">🔁</span><div><b>Framework migrations</b><span>Phased Angular → React/Next.js, one piece at a time</span></div></li>
                 <li><span className="ic">🧩</span><div><b>Component libraries</b><span>Design systems that make the next feature cheaper</span></div></li>
                 <li><span className="ic">💸</span><div><b>Money flows</b><span>Payments, KYC registration, transaction history</span></div></li>
                 <li><span className="ic">🌍</span><div><b>Localization</b><span>i18n and compliance for regulated markets</span></div></li>
@@ -144,9 +148,20 @@ export default function Home() {
                 <a href={GITHUB} target="_blank" rel="noopener">All my repos on GitHub ↗</a>
               </div>
               <div className="cards">
+                <GeoLinkCard className="card featured">
+                  <span className="kind">Production platform · Adjarabet (Flutter Entertainment) · 2021–2026</span>
+                  <h3>Adjarabet.com &amp; Adjarabet.am</h3>
+                  <p>The #1 online gaming platform in Georgia and Armenia. I helped rewrite it from Angular to React and Next.js, and built deposits, withdrawals, registration and account management.</p>
+                  <div className="shots">
+                    <SiteIllustration domain="adjarabet.com" langs="KA" />
+                    <SiteIllustration domain="adjarabet.am" langs="HY" />
+                  </div>
+                  <div className="stack"><span>React</span><span>Next.js</span><span>TypeScript</span><span>Angular</span><span>React Query</span><span>i18n</span></div>
+                </GeoLinkCard>
                 <a className="card wide" href="https://skillgap-alpha.vercel.app" target="_blank" rel="noopener">
                   <span className="kind">Web app · Career tools</span>
                   <h3>SkillGap</h3>
+                  <span className="demo">▶ Try the live demo, no sign-up</span>
                   <p>Paste a job posting, see which skills you&apos;re missing, and get a week-by-week learning plan to close the gap.</p>
                   <div className="shot">
                     <Image src={skillgapShot} alt="SkillGap dashboard with a radar chart of skills and an 81% match score" sizes="(max-width: 900px) 90vw, 540px" />
@@ -157,20 +172,15 @@ export default function Home() {
                 <a className="card wide" href="https://sophie-job-tracker.vercel.app" target="_blank" rel="noopener">
                   <span className="kind">Web app · Productivity</span>
                   <h3>Job Tracker</h3>
+                  <span className="demo">▶ Try the live demo, no sign-up</span>
                   <p>Every application in one place: a pipeline dashboard, a drag-and-drop board, interview reminders and a demo account.</p>
                   <div className="shot">
                     <Image src={jobTrackerShot} alt="Job Tracker dashboard showing applications by status" sizes="(max-width: 900px) 90vw, 540px" />
                   </div>
-                  <div className="stack"><span>React</span><span>JavaScript</span><span>Charts</span><span>Dark mode</span></div>
+                  <div className="stack"><span>React</span><span>Vite</span><span>Supabase</span><span>Tailwind</span><span>Recharts</span><span>dnd-kit</span></div>
                   <span className="go" aria-hidden="true">↗</span>
                 </a>
-                <a className="card mini wide" href={GITHUB} target="_blank" rel="noopener">
-                  <span className="kind">Campaign sites · Freelance</span>
-                  <h3>RFE/RL &amp; GIPA</h3>
-                  <p>Landing pages for national events and editorial campaigns, built without an API or database behind them.</p>
-                  <span className="go" aria-hidden="true">↗</span>
-                </a>
-                <div className="card empty wide">
+                <div className="card empty">
                   <h3>Your project here?</h3>
                   <p>I&apos;m free for the next one.</p>
                 </div>
@@ -181,10 +191,10 @@ export default function Home() {
 
         <div className="wrap" id="rewrite">
           <div className="migrate">
-            <h2>Rebuilding the plane mid-flight</h2>
+            <h2>The big rewrite</h2>
             <p className="sub">
-              At Adjarabet we moved the whole platform from Angular to React and Next.js while customers kept
-              placing bets. Drag the slider to fly the migration yourself.
+              At Adjarabet we moved the whole platform from Angular to React and Next.js, one piece at a
+              time. Drag the slider to run the migration yourself.
             </p>
             <MigrationSlider />
           </div>
@@ -198,7 +208,7 @@ export default function Home() {
                 <div className="num"><b>7+</b><span>years of front-end</span></div>
                 <div className="num"><b>5</b><span>teams and clients</span></div>
                 <div className="num"><b>2</b><span>countries&apos; regulations</span></div>
-                <div className="num"><b>0</b><span>minutes of downtime in the rewrite</span></div>
+                <div className="num"><b>2.5</b><span>years of React &amp; Next.js in production</span></div>
               </div>
             </div>
             <div>
@@ -208,7 +218,7 @@ export default function Home() {
                   <span className="yr">2021</span>
                   <div>
                     <h3>Adjarabet · Flutter Entertainment</h3>
-                    <div className="where">Full-time · Tbilisi · until Nov 2025</div>
+                    <div className="where">Full-time · Tbilisi · until Apr 2026</div>
                     <ul className="eng-only">
                       <li>Angular → React/Next.js rewrite of the production platform</li>
                       <li>Deposits, withdrawals, registration, account management</li>
@@ -220,6 +230,7 @@ export default function Home() {
                 <li><span className="yr">2019</span><div><h3>Radio Free Europe / Radio Liberty</h3><div className="where">Remote freelance · until May 2025</div></div></li>
                 <li><span className="yr">2018</span><div><h3>Multi Task</h3><div className="where">Full-time · three large iGaming products</div></div></li>
                 <li><span className="yr">2017</span><div><h3>Geolab</h3><div className="where">First commercial HTML, CSS and JS</div></div></li>
+                <li><span className="yr">2015</span><div><h3>Tbilisi State University</h3><div className="where">BSc in Computer Science · 2015–2019</div></div></li>
               </ol>
             </div>
           </div>
@@ -246,11 +257,16 @@ export default function Home() {
               </svg>
               <div className="contact-card">
                 <h3>Got a role in mind?</h3>
-                <p>Open to remote work with EU teams, and to hybrid or on-site roles. I reply faster than npm install finishes.</p>
-                <a className="btn" href={`mailto:${EMAIL}`}>Email me</a>
+                <p>Open to remote work with EU teams, and to hybrid or on-site roles.</p>
+                <div className="cta">
+                  <a className="btn" href={`mailto:${EMAIL}`}>Email me</a>
+                  <a className="btn rec-only" href={LINKEDIN} target="_blank" rel="noopener">LinkedIn</a>
+                  <a className="btn eng-only" href={GITHUB} target="_blank" rel="noopener">GitHub</a>
+                </div>
               </div>
             </div>
             <div className="links">
+              <a href={LINKEDIN} target="_blank" rel="noopener">LinkedIn ↗</a>
               <a href={GITHUB} target="_blank" rel="noopener">GitHub ↗</a>
               <a href={`mailto:${EMAIL}`}>{EMAIL}</a>
               <span>📍 Tbilisi, Georgia</span>

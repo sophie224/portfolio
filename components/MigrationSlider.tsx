@@ -28,11 +28,11 @@ const REACT = `export function Balance() {
 }`;
 
 const MESSAGES = [
-  "Still Angular. Customers are betting. No pressure.",
+  "Still Angular. Big codebase. No pressure.",
   "Rewriting one route at a time…",
-  "Both frameworks live side by side. Nobody noticed.",
+  "Angular and React, side by side for a while.",
   "Almost there. Deleting old code feels amazing.",
-  "Landed. 100% React + Next.js, zero downtime. 🎉",
+  "Landed. 100% React + Next.js. 🎉",
 ];
 
 export default function MigrationSlider() {

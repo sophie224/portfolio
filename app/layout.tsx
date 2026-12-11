@@ -17,7 +17,7 @@ export const metadata: Metadata = {
     "Senior front-end developer from Tbilisi. 7+ years in React, Next.js and TypeScript. Open to remote work with EU teams.",
   openGraph: {
     title: "Sophiko Pkhikidze — Senior Front-End Developer",
-    description: "7+ years in React, Next.js and TypeScript. Rebuilt a live betting platform without switching it off.",
+    description: "7+ years in React, Next.js and TypeScript. Helped rewrite a betting platform from Angular to React and Next.js.",
     images: ["/little-sophiko.jpg"],
   },
 };
