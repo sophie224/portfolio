@@ -15,7 +15,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Sophiko Pkhikidze — Senior Front-End Developer",
     description: "7+ years in React, Next.js and TypeScript. Helped rewrite a betting platform from Angular to React and Next.js.",
-    images: ["/little-sophiko.jpg"],
+    images: ["/little-sophiko-studio.jpg"],
   },
 };
 

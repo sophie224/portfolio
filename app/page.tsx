@@ -4,7 +4,7 @@ import MigrationSlider from "@/components/MigrationSlider";
 import PerfBadge from "@/components/PerfBadge";
 import GeoLinkCard from "@/components/GeoLinkCard";
 import SiteIllustration from "@/components/SiteIllustration";
-import kidPhoto from "@/public/little-sophiko.jpg";
+import kidPhoto from "@/public/little-sophiko-studio.jpg";
 import skillgapShot from "@/public/skillgap.jpg";
 import jobTrackerShot from "@/public/job-tracker.jpg";
 
