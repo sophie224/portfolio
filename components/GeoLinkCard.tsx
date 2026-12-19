@@ -24,7 +24,7 @@ export default function GeoLinkCard({ className, children }: { className: string
     return (
       <a className={className} href={href} target="_blank" rel="noopener">
         {children}
-        <span className="go" aria-hidden="true">↗</span>
+        <span className="live">Open the live site</span>
       </a>
     );
   }
@@ -32,7 +32,7 @@ export default function GeoLinkCard({ className, children }: { className: string
   return (
     <div className={className}>
       {children}
-      <span className="geo-note">Live site available in Georgia and Armenia only</span>
+      <span className="geo-note">Illustrations for now, screenshots coming soon. The live site opens in Georgia and Armenia only.</span>
     </div>
   );
 }

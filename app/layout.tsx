@@ -1,16 +1,11 @@
-import type { Metadata } from "next";
-import { Bricolage_Grotesque, Figtree, Caveat, JetBrains_Mono } from "next/font/google";
+import type { Metadata, Viewport } from "next";
+import { Figtree, Caveat, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 
-const display = Bricolage_Grotesque({
-  subsets: ["latin"],
-  axes: ["wdth"], // only width is used (condensed headings); dropping opsz shrinks the file
-  variable: "--font-display",
-});
 const body = Figtree({ subsets: ["latin"], variable: "--font-body" });
 // Decorative/secondary fonts: not preloaded so they never compete with the headline and body text.
 const hand = Caveat({ subsets: ["latin"], weight: "700", variable: "--font-hand", preload: false });
-const mono = JetBrains_Mono({ subsets: ["latin"], weight: ["400", "600"], variable: "--font-mono", preload: false });
+const mono = JetBrains_Mono({ subsets: ["latin"], weight: "400", variable: "--font-mono", preload: false });
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://sophiko-pkhikidze.vercel.app"),
@@ -24,9 +19,11 @@ export const metadata: Metadata = {
   },
 };
 
+export const viewport: Viewport = { themeColor: "#ffffff" };
+
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" data-theme="egyptian" className={`${display.variable} ${body.variable} ${hand.variable} ${mono.variable}`}>
+    <html lang="en" className={`${body.variable} ${hand.variable} ${mono.variable}`}>
       <body className="mode-recruiter">{children}</body>
     </html>
   );

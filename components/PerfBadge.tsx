@@ -49,18 +49,12 @@ export default function PerfBadge() {
     <div className={hidden ? "perf is-hidden" : "perf"} aria-live="polite" aria-hidden={hidden}>
       {stats ? (
         <>
-          ⚡ visible in <b>{stats.ms} ms</b>
-          {stats.kb > 0 && (
-            <>
-              {" · "}
-              <b>{stats.kb} KB</b>
-            </>
-          )}
-          <br />
-          yes, I measure this stuff
+          Visible in <b>{stats.ms} ms</b>
+          {stats.kb > 0 && <>, <b>{stats.kb} KB</b></>}
+          <span className="joke">. Yes, I measure this stuff</span>
         </>
       ) : (
-        "⚡ measuring…"
+        "Measuring…"
       )}
     </div>
   );

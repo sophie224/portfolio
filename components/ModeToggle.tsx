@@ -14,12 +14,12 @@ export default function ModeToggle() {
   }
 
   return (
-    <div className="pill" role="group" aria-label="View mode">
+    <div className="mode" role="group" aria-label="View mode">
       <button aria-pressed={mode === "recruiter"} onClick={() => choose("recruiter")}>
-        👀 <span>Recruiter</span>
+        Recruiter
       </button>
       <button aria-pressed={mode === "engineer"} onClick={() => choose("engineer")}>
-        🛠 <span>Engineer</span>
+        Engineer
       </button>
     </div>
   );
