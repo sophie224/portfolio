@@ -3,7 +3,8 @@ import ModeToggle from "@/components/ModeToggle";
 import MigrationSlider from "@/components/MigrationSlider";
 import PerfBadge from "@/components/PerfBadge";
 import GeoLinkCard from "@/components/GeoLinkCard";
-import SiteIllustration from "@/components/SiteIllustration";
+import AdjarabetMocks from "@/components/AdjarabetMocks";
+import MobileMenu from "@/components/MobileMenu";
 import kidPhoto from "@/public/little-sophiko-studio.jpg";
 import skillgapShot from "@/public/skillgap.jpg";
 import jobTrackerShot from "@/public/job-tracker.jpg";
@@ -11,6 +12,15 @@ import jobTrackerShot from "@/public/job-tracker.jpg";
 const EMAIL = "sophie.pkhikidze@gmail.com";
 const GITHUB = "https://github.com/sophie224";
 const LINKEDIN = "https://www.linkedin.com/in/sophikopkhikidze/";
+const CV = "/Sophiko-Pkhikidze-CV.pdf";
+
+const SECTIONS = [
+  { href: "#work", label: "Work" },
+  { href: "#rewrite", label: "The big rewrite" },
+  { href: "#about", label: "About" },
+  { href: "#path", label: "Experience" },
+  { href: "#contact", label: "Contact" },
+];
 
 export default function Home() {
   return (
@@ -21,13 +31,10 @@ export default function Home() {
             <header className="bar">
               <a className="logo" href="#top">Sophiko</a>
               <nav className="links" aria-label="Sections">
-                <a href="#work">Work</a>
-                <a href="#rewrite">The big rewrite</a>
-                <a href="#about">About</a>
-                <a href="#path">Experience</a>
-                <a href="#contact">Contact</a>
+                {SECTIONS.map((s) => <a key={s.href} href={s.href}>{s.label}</a>)}
               </nav>
               <ModeToggle />
+              <MobileMenu links={SECTIONS} cv={CV} />
             </header>
 
             <div className="stage">
@@ -66,11 +73,11 @@ export default function Home() {
 
             <div className="intro">
               <p>
-                Senior front-end developer, 7+ years in React, Next.js and TypeScript. I still get excited when a
-                button feels nice to press.
+                Senior Software Engineer <span className="nb">(Front-End),</span> 7+ years in React, Next.js and
+                TypeScript. I still get excited when a button feels nice to press.
               </p>
               <a className="btn blue" href="#work">See my work</a>
-              <a className="btn line rec-only" href="#contact">Get in touch</a>
+              <a className="btn line rec-only" href={CV} download>Download CV</a>
               <a className="btn line eng-only" href={GITHUB} target="_blank" rel="noopener">Read my code on GitHub</a>
             </div>
           </div>
@@ -85,7 +92,7 @@ export default function Home() {
 
             <GeoLinkCard className="adj">
               <svg className="arch" viewBox="0 0 880 440" aria-hidden="true">
-                <path d="M52 440a388 388 0 0 1 776 0" fill="none" stroke="#9E92E7" strokeOpacity=".5" strokeWidth="104" />
+                <path pathLength={1} strokeDasharray={1} d="M52 440a388 388 0 0 1 776 0" fill="none" stroke="#9E92E7" strokeOpacity=".5" strokeWidth="104" />
               </svg>
               <div className="copy">
                 <h3>Adjarabet.com and Adjarabet.am</h3>
@@ -98,10 +105,7 @@ export default function Home() {
               <ul className="chips">
                 <li>React</li><li>Next.js</li><li>TypeScript</li><li>Angular</li><li>React Query</li><li>i18n</li>
               </ul>
-              <div className="mocks">
-                <SiteIllustration className="b1" domain="adjarabet.com" country="Georgia" />
-                <SiteIllustration className="b2" domain="adjarabet.am" country="Armenia" />
-              </div>
+              <AdjarabetMocks />
             </GeoLinkCard>
 
             <div className="two">
@@ -116,7 +120,7 @@ export default function Home() {
                   <Image src={skillgapShot} alt="SkillGap dashboard with a radar chart of skills and an 81% match score" sizes="720px" />
                 </div>
               </a>
-              <a className="pc sw" href="https://sophie-job-tracker.vercel.app" target="_blank" rel="noopener">
+              <a className="pc sw" href="https://thejobtrackerapp.vercel.app" target="_blank" rel="noopener">
                 <div className="t">
                   <h3>Job Tracker</h3>
                   <p>Every application in one place: a pipeline dashboard, a drag-and-drop board and interview reminders.</p>
@@ -124,7 +128,7 @@ export default function Home() {
                 </div>
                 <span className="demo">Try the live demo, no sign-up</span>
                 <div className="im">
-                  <Image src={jobTrackerShot} alt="Job Tracker dashboard showing applications by status" sizes="720px" />
+                  <Image src={jobTrackerShot} alt="Job Tracker dashboard: 12 applications sent, 3 interviewing, 1 offer, and the next interview on a calendar page" sizes="720px" />
                 </div>
               </a>
             </div>
@@ -145,7 +149,7 @@ export default function Home() {
         <section className="light about" id="about">
           <div className="wrap ab">
             <div>
-              <h2>Senior <span className="nb">front-end</span> developer, part engineer, part entertainer</h2>
+              <h2>Senior software engineer <span className="nb">(front-end),</span> part entertainer</h2>
               <p>
                 I spent five years at Adjarabet building the parts of a betting platform where a bug costs real money:
                 deposits, withdrawals, registration. On the side I made campaign sites for Radio Free Europe. Now I
@@ -163,7 +167,7 @@ export default function Home() {
                 <li>Bad jokes<b>included</b></li>
               </ul>
               <div className="tot"><span>Available</span><span>now</span></div>
-              <div className="stamp">Remote, EU ok</div>
+              <div className="stamp">Remote or relocate, EU ok</div>
             </div>
             <div className="skills eng-only">
               <h3>What I&apos;m good at</h3>
@@ -215,9 +219,10 @@ export default function Home() {
           <div className="blob blob-1" /><div className="blob blob-2" /><div className="blob blob-3" /><div className="blob blob-4" />
           <div className="wrap">
             <h2 className="huge">Let&apos;s build something fun</h2>
-            <p className="l">Open to remote work with EU teams, and to hybrid or on-site roles.</p>
+            <p className="l">Open to remote work with EU teams, hybrid or on-site roles, and relocation within the EU.</p>
             <div className="acts">
               <a className="btn blue" href={`mailto:${EMAIL}`}>Email me</a>
+              <a className="btn line rec-only" href={CV} download>Download CV</a>
               <a className="btn line rec-only" href={LINKEDIN} target="_blank" rel="noopener">LinkedIn</a>
               <a className="btn line eng-only" href={GITHUB} target="_blank" rel="noopener">GitHub</a>
             </div>

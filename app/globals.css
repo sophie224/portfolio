@@ -1308,3 +1308,210 @@ body.mode-engineer .rec-only {
     color: #fff;
   }
 }
+
+/* Adjarabet illustration: resting state; AdjarabetMocks.tsx animates it */
+.b2 {
+  height: 470px;
+}
+.roll {
+  position: relative;
+  overflow: hidden;
+}
+.roll span {
+  display: block;
+}
+.roll .new {
+  position: absolute;
+  inset: 8px 0 auto;
+  text-align: center;
+  opacity: 0;
+}
+.dep {
+  position: relative;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+  height: 52px;
+  margin: 20px 20px 0;
+  border-radius: 26px;
+  background: var(--electric);
+  color: #fff;
+  font-size: 16px;
+  font-weight: 600;
+}
+.dep .fill {
+  position: absolute;
+  inset: 0;
+  background: var(--night);
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+}
+.dep .lb,
+.dep .ok {
+  grid-area: 1/1;
+  position: relative;
+}
+.dep .ok {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  opacity: 0;
+}
+.dep svg {
+  width: 20px;
+  height: 20px;
+}
+.b1 .dep {
+  display: none;
+}
+/* the whole dashboard fits the card, down to the calendar on the right */
+.sw img {
+  width: 100%;
+  min-width: 560px;
+}
+@media (max-width: 1239px) {
+  .b1 {
+    height: 330px;
+  }
+  .b2 {
+    height: 430px;
+  }
+}
+@media (max-width: 767px) {
+  .b1 {
+    height: 425px;
+  }
+  .b1 .dep {
+    display: grid;
+  }
+}
+
+.ct p.l {
+  text-wrap: balance;
+}
+
+/* small-screen menu */
+.menu {
+  display: none;
+}
+@media (max-width: 999px) {
+  .bar {
+    grid-template-columns: 1fr auto auto;
+    column-gap: 8px;
+    position: relative;
+    z-index: 20;
+  }
+  .menu {
+    display: block;
+    position: relative;
+  }
+  .menu > button {
+    display: grid;
+    place-items: center;
+    width: 52px;
+    height: 52px;
+    padding: 0;
+    border: 0;
+    border-radius: 26px;
+    background: #000;
+    color: #fff;
+    cursor: pointer;
+    transition: transform 0.16s var(--out);
+  }
+  .menu > button:active {
+    transform: scale(0.97);
+  }
+  .menu svg {
+    width: 22px;
+    height: 22px;
+  }
+  .menu line {
+    transform-origin: 11px 11px;
+    transition: transform 0.2s var(--out);
+  }
+  .menu.open .l1 {
+    transform: translateY(4px) rotate(45deg);
+  }
+  .menu.open .l2 {
+    transform: translateY(-4px) rotate(-45deg);
+  }
+  .panel {
+    position: absolute;
+    right: 0;
+    top: 62px;
+    width: min(300px, calc(100vw - 40px));
+    padding: 12px;
+    border-radius: 28px;
+    background: #000;
+    color: #fff;
+    box-shadow:
+      0 2px 6px rgb(13 4 64/0.3),
+      0 24px 60px rgb(13 4 64/0.45);
+    visibility: hidden;
+    opacity: 0;
+    transform: scale(0.95);
+    transform-origin: calc(100% - 26px) 0;
+    transition:
+      transform 0.2s var(--out),
+      opacity 0.2s var(--out),
+      visibility 0s 0.2s;
+  }
+  .menu.open .panel {
+    visibility: visible;
+    opacity: 1;
+    transform: none;
+    transition-delay: 0s;
+  }
+  .panel a {
+    display: flex;
+    align-items: center;
+    min-height: 52px;
+    padding: 0 16px;
+    border-radius: 18px;
+    font-size: 20px;
+    font-weight: 500;
+  }
+  .panel :focus-visible {
+    outline-color: var(--lav);
+    outline-offset: -3px;
+  }
+  .panel .btn {
+    justify-content: center;
+    min-height: 56px;
+    margin-top: 8px;
+    border-radius: 28px;
+    font-size: 18px;
+  }
+}
+@media (hover: hover) and (pointer: fine) {
+  .panel a:not(.btn):hover {
+    background: rgb(255 255 255/0.12);
+  }
+}
+@media (max-width: 480px) {
+  .logo {
+    font-size: 24px;
+  }
+  .mode button {
+    font-size: 15px;
+    padding: 0 10px;
+  }
+}
+@media (max-width: 359px) {
+  .tiles {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .tiles li {
+    padding-inline: 16px;
+  }
+  .bar {
+    column-gap: 4px;
+  }
+  .logo {
+    font-size: 20px;
+  }
+  .mode button {
+    font-size: 14px;
+    padding: 0 7px;
+  }
+}

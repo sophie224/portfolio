@@ -32,7 +32,7 @@ export default function GeoLinkCard({ className, children }: { className: string
   return (
     <div className={className}>
       {children}
-      <span className="geo-note">Illustrations for now, screenshots coming soon. The live site opens in Georgia and Armenia only.</span>
+      <span className="geo-note">Interface illustrated. The live site opens in Georgia and Armenia only.</span>
     </div>
   );
 }

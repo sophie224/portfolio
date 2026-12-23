@@ -7,7 +7,7 @@ const body = Figtree({ subsets: ["latin"], variable: "--font-body" });
 const hand = Caveat({ subsets: ["latin"], weight: "700", variable: "--font-hand", preload: false });
 const mono = JetBrains_Mono({ subsets: ["latin"], weight: "400", variable: "--font-mono", preload: false });
 
-const title = "Sophiko Pkhikidze — Senior Front-End Developer";
+const title = "Sophiko Pkhikidze — Senior Software Engineer (Front-End)";
 const description =
   "7+ years in React, Next.js and TypeScript. Based in Tbilisi, open to remote work with EU teams.";
 
@@ -28,7 +28,7 @@ export const metadata: Metadata = {
         url: "/thumbnail.png",
         width: 1200,
         height: 630,
-        alt: "Sophiko Pkhikidze, Senior Front-End Developer. Front-end that makes people smile.",
+        alt: "Sophiko Pkhikidze, Senior Software Engineer (Front-End). Front-end that makes people smile.",
       },
     ],
   },
